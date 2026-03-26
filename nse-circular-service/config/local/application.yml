@@ -1,0 +1,5 @@
+application:
+  name: nse-circular-service
+  port: 8080
+  buffer_length: 50
+
