@@ -1,0 +1,15 @@
+mappings:
+  - pattern: "(?i)change in ISIN"
+    data_type: "ISIN_CHANGE"
+    prompt: |
+      Extract the company name and the new ISIN from the following NSE circular.
+      
+      Circular Content:
+      {{.Content}}
+      
+      Return the output as a valid JSON object with the following fields:
+      - company_name: (string) The full name of the company.
+      - new_isin: (string) The new International Securities Identification Number.
+      - effective_date: (string) The date from which the change is effective (if available).
+      
+      Return ONLY the JSON object.

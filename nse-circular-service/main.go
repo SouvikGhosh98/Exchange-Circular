@@ -23,13 +23,11 @@ func main() {
 
 	// 3. Setup repository and buffer instance
 	repo := repository.NewCircularRepository()
-	appConfig := config.Application()
 	
-	log.Printf("Initializing Circular buffer with length: %d", appConfig.BufferLength)
-	buffer := repository.NewCircularBuffer(repo, appConfig.BufferLength)
-
 	parser := rss.NewParser()
-	pollingSvc := service.NewPollingService(buffer, parser)
+	embedProvider := service.NewOllamaEmbeddingProvider()
+	extractionSvc := service.NewExtractionService(repo)
+	pollingSvc := service.NewPollingService(repo, parser, embedProvider, extractionSvc)
 	
 	// 4. Start the service
 	pollingSvc.Start()

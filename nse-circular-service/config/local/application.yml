@@ -2,4 +2,10 @@ application:
   name: nse-circular-service
   port: 8080
   buffer_length: 50
+  chunk_size: 200
+  chunk_overlap: 20
+  ollama:
+    base_url: http://localhost:11434
+    embedding_model: nomic-embed-text
+    generation_model: llama3
 

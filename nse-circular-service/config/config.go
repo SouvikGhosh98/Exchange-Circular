@@ -16,6 +16,7 @@ import (
 var configLoaders = []Config{
 	&applicationConfigLoader{},
 	&databaseConfigLoader{},
+	&extractionConfigLoader{},
 }
 
 var validate = validator.New()

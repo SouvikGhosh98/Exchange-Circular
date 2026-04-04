@@ -13,16 +13,27 @@ CREATE TABLE IF NOT EXISTS circulars (
     title TEXT NOT NULL,
     link TEXT UNIQUE NOT NULL,
     description TEXT,
+    content TEXT,
     pub_date TIMESTAMP WITH TIME ZONE,
-    
-    -- Example vector column for embeddings (uncomment and adjust dimension as needed)
-    -- embedding vector(1536),
-
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
 -- 5. Create an index on the pub_date for faster sorting
 CREATE INDEX IF NOT EXISTS idx_circulars_pub_date ON circulars(pub_date DESC);
+
+-- 6. Create the embeddings table
+CREATE TABLE IF NOT EXISTS circular_embeddings (
+    id SERIAL PRIMARY KEY,
+    circular_id INTEGER REFERENCES circulars(id) ON DELETE CASCADE,
+    embedding vector(768), -- Vector size for nomic-embed-text
+    content TEXT,           -- The text data for which embedding is generated
+    metadata JSONB,         -- Optional metadata
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 7. Create a vector index for similarity search
+-- Adjust index parameters (m, ef_construction) as needed for performance/accuracy
+CREATE INDEX IF NOT EXISTS idx_circular_embeddings_vector ON circular_embeddings USING hnsw (embedding vector_cosine_ops);
 
 

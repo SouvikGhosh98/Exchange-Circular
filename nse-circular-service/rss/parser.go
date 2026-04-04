@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"strings"
 	"time"
 
 	"nse-circular-service/models"
@@ -39,6 +40,10 @@ func (p *Parser) FetchCirculars(ctx context.Context) ([]models.Circular, error) 
 		pubDate := time.Now() // Default to now if parsing fails
 		if item.PublishedParsed != nil {
 			pubDate = *item.PublishedParsed
+		}
+
+		if strings.HasSuffix(strings.ToLower(item.Link), ".zip") {
+			continue
 		}
 
 		circulars = append(circulars, models.Circular{

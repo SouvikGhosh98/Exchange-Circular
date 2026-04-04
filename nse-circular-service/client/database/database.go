@@ -61,7 +61,7 @@ func initDatabase(ctx context.Context, name string, dbConfig *models.DatabaseCon
 			SingularTable: true,
 		},
 		PrepareStmt: true,
-		Logger:      logger.Default.LogMode(logger.Info),
+		Logger:      logger.Default.LogMode(logger.Warn),
 	})
 	if err != nil {
 		return err

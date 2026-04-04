@@ -8,6 +8,7 @@ type Circular struct {
 	Title       string    `gorm:"not null" json:"title"`
 	Link        string    `gorm:"uniqueIndex;not null" json:"link"`
 	Description string    `json:"description"`
+	Content     string    `json:"content"`
 	PubDate     time.Time `json:"pub_date"`
 	CreatedAt   time.Time `json:"created_at"`
 	UpdatedAt   time.Time `json:"updated_at"`
